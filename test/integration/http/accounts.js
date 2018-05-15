@@ -15,16 +15,18 @@
  *  PERFORMANCE OF THIS SOFTWARE.
  */
 
-
 require('@babel/polyfill')
 
-const chai = require ('chai')
+const chai = require('chai')
 const assert = chai.assert
 
 const utils = require('../../utils')
 
-
 describe('Http accounts service', () => {
+  before(async () => {
+    await utils.httpProvider.provider.ready
+  })
+
   describe('getTransactions', () => {
     it('should return something', async function () {
       this.timeout(utils.TIMEOUT)
