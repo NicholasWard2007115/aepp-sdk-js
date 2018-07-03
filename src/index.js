@@ -15,17 +15,36 @@
  *  PERFORMANCE OF THIS SOFTWARE.
  */
 
+import Ae from './ae'
 import * as Crypto from './utils/crypto'
-import Ae from './client'
-import Wallet from './client/wallet'
-import Contract from './client/contract'
-import Aens from './client/aens'
+import Chain from './chain'
+import EpochChain from './chain/epoch'
+import Tx from './tx'
+import EpochTx from './tx/epoch'
+import JsTx from './tx/js'
+import Account from './account'
+import {PostMessageAccount, PostMessageAccountReceiver} from './account/post-message'
+import MemoryAccount from './account/memory'
+import Aens from './aens'
+import Contract from './contract'
 
-export {
-  Crypto,
-  Wallet,
-  Contract,
-  Aens
-}
+const Wallet = Ae.compose(EpochChain, EpochTx, JsTx, MemoryAccount, PostMessageAccountReceiver)
+const Aepp = Ae.compose(EpochChain, EpochTx, JsTx, PostMessageAccount, Contract, Aens)
 
 export default Ae
+
+export {
+  Wallet,
+  Aepp,
+  Crypto,
+  Chain,
+  EpochChain,
+  Tx,
+  EpochTx,
+  Account,
+  PostMessageAccount,
+  PostMessageAccountReceiver,
+  MemoryAccount,
+  Aens,
+  Contract
+}
