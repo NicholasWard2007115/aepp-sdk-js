@@ -35,7 +35,6 @@ const setupDefaultHandler = () => {
 
 const setupCommands = () => {
   commands.initCommands(program);
-  commands.testCommands(program);
 }
 
 const parseParams = () => {
