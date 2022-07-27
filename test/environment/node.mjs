@@ -1,3 +1,4 @@
+#!/usr/bin/env node
 // eslint-disable-next-line import/extensions
 import { Node, AeSdk, MemoryAccount } from '../../es/index.mjs';
 
