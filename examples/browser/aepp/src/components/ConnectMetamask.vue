@@ -21,23 +21,21 @@
 
 <script>
 import { AccountMetamaskFactory, UnsupportedPlatformError } from '@aeternity/aepp-sdk';
+import { shallowRef } from 'vue';
 import { mapState } from 'vuex';
 import Value from './Value.vue';
 
 export default {
   components: { Value },
-  created() {
-    this.accountFactory = null;
-  },
   data: () => ({
     status: '',
+    accountFactory: shallowRef(null),
     accounts: [],
   }),
   computed: mapState(['aeSdk']),
   methods: {
     connect() {
       try {
-        this.status = 'Waiting for MetaMask response';
         this.accountFactory = new AccountMetamaskFactory();
         this.status = '';
       } catch (error) {
